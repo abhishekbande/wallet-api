@@ -106,6 +106,7 @@ class WalletApiTests(unittest.TestCase):
             spec = json.loads(response.read())
         self.assertEqual(spec["openapi"], "3.0.3")
         self.assertIn("/transfers", spec["paths"])
+        self.assertEqual(spec["servers"][0]["url"], "/")
 
     def test_concurrent_transfers_conserve_money(self):
         source, left, right = self.create_account(), self.create_account(), self.create_account()

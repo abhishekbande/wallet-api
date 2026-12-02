@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: wallet-api
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile wallet.py
+    startCommand: "python wallet.py --host 0.0.0.0 --port $PORT --database /tmp/wallet.sqlite3"
+    healthCheckPath: /openapi.json
+    autoDeploy: true
