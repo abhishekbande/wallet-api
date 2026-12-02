@@ -20,7 +20,7 @@ ACCOUNT_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 OPENAPI_SPEC: dict[str, Any] = {
     "openapi": "3.0.3",
     "info": {"title": "Small Wallet API", "version": "1.0.0", "description": "Create accounts, deposit paise, transfer funds, and read balances."},
-    "servers": [{"url": "/", "description": "This service"}],
+    "servers": [{"url": "http://127.0.0.1:8000", "description": "Local development server"}],
     "tags": [{"name": "Accounts"}, {"name": "Transfers"}],
     "paths": {
         "/accounts": {"post": {"tags": ["Accounts"], "summary": "Create an account", "requestBody": {"required": True, "content": {"application/json": {"schema": {"type": "object", "additionalProperties": False}}}}, "responses": {"201": {"description": "Account created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Balance"}}}}, "400": {"$ref": "#/components/responses/ApiError"}}}},
@@ -325,7 +325,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Run the wallet API")
     parser.add_argument("--host", default=os.getenv("WALLET_HOST", "127.0.0.1"))
-    parser.add_argument("--port", type=int, default=int(os.getenv("WALLET_PORT", os.getenv("PORT", "8000"))))
+    parser.add_argument("--port", type=int, default=int(os.getenv("WALLET_PORT", "8000")))
     parser.add_argument("--database", default=os.getenv("WALLET_DATABASE", "wallet.sqlite3"))
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:

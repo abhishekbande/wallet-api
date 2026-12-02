@@ -14,10 +14,6 @@ The service listens on `http://127.0.0.1:8000` and creates `wallet.sqlite3` in t
 
 Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) in a browser for interactive Swagger UI. The OpenAPI document is available at `/openapi.json`. Swagger UI assets are loaded from unpkg, so the browser needs internet access to render the interactive page.
 
-## Free hosted demo
-
-The repository includes a Render Blueprint in `render.yaml`. To create a free web service, sign in to Render and use its Blueprint flow with this repository. Swagger UI will be available at the generated `onrender.com` URL followed by `/docs`. Free Render instances sleep after 15 minutes without traffic and have an ephemeral filesystem, so the hosted demo's SQLite accounts can reset after sleep, restart, or deploy. The service is unauthenticated and is intended for demonstration only.
-
 ## API
 
 All money values are integer paise. Amounts must be between 1 and 9,000,000,000,000,000. JSON errors use `{"error":{"code":"...","message":"..."}}`.
